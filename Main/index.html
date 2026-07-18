@@ -4,31 +4,48 @@
         <link rel="stylesheet" type="text/css" href="estilo.css" />
     </head>
     <body class="fondo centrado">
+        <!-- bloque de click aquí-->
         <div class="ventana ventana-boton">
-            <h1 class="puntero" id="welcomeopen"> Click Here!</h1>
+            <h1 class="puntero" id="welcomeopen">Click Here!</h1>
         </div>
 
+        <!-- icono de la app libros-->
+        <div class="sidebar-iconos selected desktopApps " style="position: fixed; left: 20px; top: 80px; z-index: 9999;">
+            <div class="icono-app" onclick="openWindow(document.getElementById('notes'))">
+                <img src="Fuentes/iconos/libro.png" class="puntero" id="notesopen" alt="Libros" style="width: 48px; height: 48px;">
+                <p style="color: white;">Notes</p>
+            </div>
+        </div>
 
-
-
-        <div id="window" class="ventana ventana-principal">
+        <!--ventana gtp-os -->
+        <div id="window" class="ventana ventana-principal ventana oculta">
             <div id="windowheader" class="cabecera-ventana"></div>
-
             <div id="welcomeclose" class="boton-cerrar"></div>
-
-            <h1 class="puntero"> GTP-OS</h1>
-            <h2> My personal page!</h2>
+            <h1 class="puntero">GTP-OS</h1>
+            <h2>My personal page!</h2>
         </div>
 
-
-
-
-        <div class="barra-superior">
-
-            <p id="timeElement">
-            </p>
+        <!-- notas -->
+        <div id="notes" class="ventana ventana oculta" style="top: calc(50% + 100px); left: calc(50% + 100px); padding: 10px;">
+            <div id="notesheader" class="cabecera-ventana"></div>
+            <div id="notesclose" class="boton-cerrar"></div>
+            <h3>Mi biblioteca personal(notas de momento):</h3>
+            <button onclick="addNote()" style="background: green; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; margin-bottom: 10px;">+ Nueva Nota</button>
+            <div id="notesContainer" style="width: 100%; height: 300px; background-color: papayawhip; overflow-y: auto; padding: 10px;">
+                <!-- vacío: renderNotes() lo rellena -->
+            </div>
         </div>
+
+        <!--barra superior -->
+        <div id="top" class="barra-superior">
+            <p id="timeElement"></p>
+        </div>
+
+        <!-- SCRIPTS AL FINAL DEL BODY -->
         <script src="script.js"></script>
+        <script src="notas.js"></script>
+        <script>
+            renderNotes();
+        </script>
     </body>
-
 </html>
