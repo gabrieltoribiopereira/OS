@@ -29,7 +29,7 @@ function renderNotes() {
             <div contenteditable="true"
                  style="color: black; min-height: 50px; outline: none; border: 1px solid #ccc; border-radius: 4px; padding: 8px; background: white;"
                  onblur="updateNote(${index}, this.innerHTML)">${note.content}</div>
-            <button onclick="deleteNote(${index})" style="background: red; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; margin-top: 6px;">Eliminar</button>
+            <button onclick="deleteNote(${index})" style="background: red; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; margin-top: 6px;">Delete</button>
         `;
 
         container.appendChild(noteDiv);
@@ -56,7 +56,7 @@ function updateNote(index, newContent) {
 }
 
 function deleteNote(index) {
-    if (confirm("¿Eliminar esta nota?")) {
+    if (confirm("¿Delete this note?")) {
         content.splice(index, 1);
         saveNotes();
         renderNotes();
